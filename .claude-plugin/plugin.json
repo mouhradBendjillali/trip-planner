@@ -1,0 +1,20 @@
+{
+  "name": "stay-skills",
+  "version": "1.0.0",
+  "description": "Skills for slow travel: find a whole apartment for 3 weeks to 3 months (Airbnb + Booking.com, ranked on total cost and daily-life fit, hotel benchmark) and furnished monthly rentals in Japan.",
+  "author": {
+    "name": "Mouhrad Bendjillali",
+    "url": "https://github.com/mouhradBendjillali"
+  },
+  "homepage": "https://github.com/mouhradBendjillali/stay-skills",
+  "repository": "https://github.com/mouhradBendjillali/stay-skills",
+  "license": "MIT",
+  "keywords": [
+    "travel",
+    "airbnb",
+    "booking",
+    "japan",
+    "apartment",
+    "skills"
+  ]
+}

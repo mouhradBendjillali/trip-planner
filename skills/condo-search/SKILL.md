@@ -1,0 +1,96 @@
+---
+name: condo-search
+description: Use when the user wants to rent a whole apartment/condo for a multi-week or monthly stay abroad — "trouve-moi un condo à Bangkok", "cherche un appart pour un mois à Lisbonne", "find me a monthly rental in Mexico City", "je veux tester la vie quotidienne à X", "compare des logements pour mon séjour", "est-ce qu'un hôtel vaut le coup à ce prix ?" — to live like a local rather than stay in a hotel. Searches Airbnb (MCP or Playwright) and Booking.com (apartments, plus hotels as a benchmark) and compares listings on total stay cost and daily-life fit. For furnished monthly rentals in Japan, also use the monthly-mansion skill.
+---
+
+# Condo search
+
+Find a whole apartment for a stay of roughly 3 weeks to 3 months, ranked on what matters when you *live* somewhere: total cost, a real kitchen, a washer, a place to work, and a neighbourhood with a supermarket and a train station within walking distance — not on hotel criteria.
+
+Reply in the user's language.
+
+## Step 1 — Brief (ask only what is missing)
+
+| Field | Default if not given |
+|---|---|
+| City + dates | required |
+| Guests | 2 adults |
+| Budget | ask — as a **monthly** or **total** figure, with currency |
+| Must-haves | kitchen, washer, wifi, AC (hot climates) / heating (cold climates) |
+| Nice-to-haves | dedicated workspace, gym/pool, balcony, elevator |
+| Neighbourhoods | propose 3–4 from `references/neighborhoods.md` (or research them) and let the user cut |
+| Platforms | Airbnb + Booking.com; ask once about loyalty status (Booking Genius level) or card/hotel programmes worth checking |
+
+Before searching, check the dates against the rules below and tell the user if shifting a day or two would save money or keep them legal.
+
+### Stay-length rules
+
+- **28+ nights** unlocks Airbnb's monthly discount on most listings (often 20–50 %). If the stay is 25–27 nights, show the price at 28 too. Booking.com rarely discounts long stays — expect it to lose on stays of a month or more.
+- **Thailand:** renting a condo for less than 30 days is generally illegal under the Hotel Act and banned by most condo buildings' rules. Aim for **30+ nights**; flag any listing that says "daily rental" in a condo tower.
+- **Japan:** any short-term rental must show a minpaku registration number (or a hotel/ryokan licence) on the listing. No number → drop it. For 1+ month in one city, also run the `monthly-mansion` skill — often cheaper and legally simpler.
+- Elsewhere, look up the local short-term-rental rules once (one WebSearch) and mention them only if they constrain the search.
+
+## Step 2 — Search Airbnb
+
+Run **one search per neighbourhood** rather than one per city: city-wide results are dominated by tourist areas. Collect ~15 candidates per neighbourhood or stop when results stop being relevant.
+
+**robots.txt.** Airbnb's robots.txt disallows the search path. Scraping it — through the MCP's `ignoreRobotsText: true` or through Playwright — is the **user's** call: ask once, explaining it means reading public pages against Airbnb's stated preference, and remember the answer for the session. If they decline, hand them pre-filled search URLs (below) instead.
+
+Two ways to search; use the MCP if it works, otherwise Playwright. Check the MCP with one search first — its parser breaks whenever Airbnb changes its page (v0.3.0 returned "Failed to parse search results" on every query in Nov 2026).
+
+### A. Airbnb MCP
+
+Tools `airbnb_search` and `airbnb_listing_details` from the `@openbnb/mcp-server-airbnb` server (in Claude Code: `mcp__airbnb__airbnb_search`, `mcp__airbnb__airbnb_listing_details`). Always `propertyType: "entire_home"`, `location: "Ari, Bangkok, Thailand"`. Use `maxPrice` only once you know whether it is per night or total (compare one listing's search price with its details price). Page with `cursor`.
+
+### B. Playwright on airbnb.com
+
+Search URL:
+
+```
+https://www.airbnb.com/s/<Area>--<City>--<Country>/homes?checkin=YYYY-MM-DD&checkout=YYYY-MM-DD
+  &adults=2&room_types[]=Entire%20home%2Fapt
+  &amenities[]=8&amenities[]=33&amenities[]=47      # kitchen, washer, dedicated workspace (7 = pool)
+  &currency=EUR&locale=fr&price_min=<n>&price_max=<n>
+```
+
+- For 28+ night searches, `price_min`/`price_max` and the card price are **per month** ("… € par mois"); for shorter stays the card shows the **total**.
+- Cards showing other dates ("Du 12 janv. au 11 févr.") are *not* available for the requested dates — drop them.
+- Extract cards with `browser_evaluate` over `div[data-testid="card-container"]` (dedupe by `/rooms/<id>`; rating "4,89 (231)", "Coup de cœur voyageurs", "Superhôte" are in the card text, normalise whitespace first — prices use narrow no-break spaces) rather than snapshots, which are huge.
+- **Real price for the dates:** open `https://www.airbnb.com/rooms/<id>?check_in=YYYY-MM-DD&check_out=YYYY-MM-DD&adults=2&currency=EUR&locale=fr`, wait a few seconds, and read the text around "ARRIVÉE": "1 666 € au total", or for long stays "1 194 € par mois, au lieu de 1 641 €". The cancellation deadline ("Annulation gratuite avant le …") is next to it.
+
+## Step 3 — Shortlist and inspect
+
+Drop listings with < 10 reviews or rating < 4.6, unless the user is fine with new listings. Then inspect the top ~8 per city **with the dates** (MCP `airbnb_listing_details` or the listing page) and check:
+
+- **Price, normalised.** Compute the **total for the stay** (nightly × nights + cleaning + service fee + taxes) and the **monthly equivalent** (total ÷ nights × 30). Never compare a nightly rate with a total. If details and search disagree, trust details and say so.
+- **Must-haves** present in amenities — washer inside the unit vs "laundry in building" matters.
+- **Workspace / wifi speed** if the user works remotely (look for a speed test in the description or photos).
+- **Location for daily life:** walking distance to a metro/train station, a supermarket, a market or food street. Use the description, the map area, and reviews.
+- **Reviews:** read the recent ones for noise, construction, AC, hot water, building rules, host responsiveness, and stays of 2+ weeks specifically.
+- **Long-stay policy:** cancellation policy and deadline, electricity billed separately (common in Thailand — note the per-unit rate if given), deposit.
+
+## Step 4 — Compare with Booking.com
+
+Run this unless the user only wants Airbnb. Two purposes:
+
+1. **Apartments on Booking** — some aparthotels and serviced apartments are only there, and short stays (≤ 2 weeks, common in Japan) can be cheaper than Airbnb once Airbnb's fees are in.
+2. **Hotel benchmark** — the user often asks "is a hotel worth it at this price?". Price 3–5 well-rated hotels for the same dates so the answer is a number, not an opinion.
+
+How to search, filter and read prices is in `references/booking.md`. Keep the same bar as Airbnb (rating 8.5+/10 for apartments; let the user choose 8+ or 9+ for hotels) and the same normalisation: total for the stay, then /month. For hotels, note what the price lacks (kitchen, washer, desk, m²) and what it adds (breakfast, daily cleaning, flexible cancellation). If the user has a card or loyalty programme with partner hotels (e.g. Amex Fine Hotels + Resorts), list the partner hotels in the city and their current offer, but price them on Booking as a reference — the programme's own booking site needs the user's login.
+
+## Step 5 — Report
+
+Per city, one table sorted by best overall fit (not cheapest), with the platform as a column:
+
+| # | Logement | Plateforme | Quartier | Total séjour | /mois | Note (avis) | Cuisine | Lave-linge | Bureau | Transport | Annulation | Lien |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+Then **top 3 with one line each on why** (and the one thing to check with the host before booking — e.g. "électricité facturée en plus", "lave-linge partagé"). If hotels were benchmarked, add one line: "hôtels 8/10+ équivalents : X € pour le séjour (+Y % vs top 1), sans cuisine". End with what the search did *not* cover (other platforms, neighbourhoods skipped).
+
+Always give direct links. Never book or contact a host on the user's behalf.
+
+If the user wants to keep the result, save it where they want it (a Markdown file, a Notion page, …) — ask once if they haven't said.
+
+## Housekeeping
+
+Playwright writes snapshots and console logs to `.playwright-mcp/` in the current directory. Delete it when done if you are inside a repo, and close the browser.

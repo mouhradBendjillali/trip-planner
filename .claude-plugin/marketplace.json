@@ -1,0 +1,15 @@
+{
+  "name": "stay-skills",
+  "owner": {
+    "name": "Mouhrad Bendjillali"
+  },
+  "plugins": [
+    {
+      "name": "stay-skills",
+      "source": "./",
+      "description": "Skills for slow travel: find a whole apartment for 3 weeks to 3 months (Airbnb + Booking.com, ranked on total cost and daily-life fit, hotel benchmark) and furnished monthly rentals in Japan.",
+      "version": "1.0.0"
+    }
+  ],
+  "description": "Skills for slow travel: monthly apartments abroad and furnished monthly rentals in Japan."
+}
