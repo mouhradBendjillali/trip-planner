@@ -1,5 +1,7 @@
 # trip-planner
 
+**English** · [Français](README.fr.md) · [Español](README.es.md) · [日本語](README.ja.md)
+
 Agent skills to **plan a trip end to end**, packaged as a plugin for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex): a short intake, the right place to stay at each stage, flights from your home city that fit how you like to fly and your working hours, and one trip page with the budget and a calendar of when each payment is due.
 
 | Skill | What it does |
@@ -38,11 +40,9 @@ Requires the Playwright MCP server; `flight-search` also uses the Kiwi.com MCP s
 
 Then just ask, e.g. *"help me plan 6 weeks in Japan in March from Paris, mid-range budget, I work on London hours"*, or a single part: *"find me a condo in Ari, Bangkok, for February, ~€1,500/month, with a desk"*. To call a skill directly: `/trip-planner:trip-brief` in Claude Code, `$trip-brief` in Codex.
 
-## How they were built
+## Languages
 
-- [Part 1: stay-search, and what to do when the Airbnb MCP breaks]({{DEVTO_ARTICLE_1_URL}})
-- [Part 2: decoding Japanese monthly-mansion prices]({{DEVTO_ARTICLE_2_URL}})
-- [The story: planning an 80-day trip with two Claude Code agents]({{PORTFOLIO_ARTICLE_URL}})
+The skills reply in the language you write in. Their trigger phrases cover English and French (plus Japanese for `monthly-mansion`); other languages work too, the agent just matches on meaning. Contributions of translations and trigger phrases are welcome.
 
 ## Scraping
 
