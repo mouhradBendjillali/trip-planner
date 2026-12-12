@@ -57,6 +57,7 @@ https://www.airbnb.com/s/<Area>--<City>--<Country>/homes?checkin=YYYY-MM-DD&chec
 - Cards showing other dates ("Du 12 janv. au 11 févr.") are *not* available for the requested dates — drop them.
 - Extract cards with `browser_evaluate` over `div[data-testid="card-container"]` (dedupe by `/rooms/<id>`; rating "4,89 (231)", "Coup de cœur voyageurs", "Superhôte" are in the card text, normalise whitespace first — prices use narrow no-break spaces) rather than snapshots, which are huge.
 - **Real price for the dates:** open `https://www.airbnb.com/rooms/<id>?check_in=YYYY-MM-DD&check_out=YYYY-MM-DD&adults=2&currency=EUR&locale=fr`, wait a few seconds, and read the text around "ARRIVÉE": "1 666 € au total", or for long stays "1 194 € par mois, au lieu de 1 641 €". The cancellation deadline ("Annulation gratuite avant le …") is next to it.
+- **Payment options and exact total:** open the checkout page `https://www.airbnb.fr/book/stays/<id>?checkin=YYYY-MM-DD&checkout=YYYY-MM-DD&numberOfAdults=2&guestCurrency=EUR` — it loads logged out. It shows the exact total, the cancellation terms ("Les 30 premières nuits ne sont pas remboursables"), and when money leaves the account: "Payer 0 € maintenant / … à payer le 12 févr." (pay later), or for 28+ nights "Paiements au mois — À régler aujourd'hui X € / Débité le … Y €". "Ces dates ne sont plus disponibles" means booked. On listings with several units ("Choisir un appartement"), the checkout page prices a default unit, so read the per-unit totals on the listing page as well.
 
 ## Step 3 — Shortlist and inspect
 
@@ -67,6 +68,7 @@ Drop listings with < 10 reviews or rating < 4.6, unless the user is fine with ne
 - **Workspace / wifi speed** if the user works remotely (look for a speed test in the description or photos).
 - **Location for daily life:** walking distance to a metro/train station, a supermarket, a market or food street. Use the description, the map area, and reviews.
 - **Reviews:** read the recent ones for noise, construction, AC, hot water, building rules, host responsiveness, and stays of 2+ weeks specifically.
+- **Payment:** what is paid at booking, what is charged later and on which date, and what is paid on site (from the checkout page above; on Booking, "Aucun prépaiement requis - Payez sur place" in the room table).
 - **Long-stay policy:** cancellation policy and deadline, electricity billed separately (common in Thailand — note the per-unit rate if given), deposit.
 
 ## Step 4 — Compare with Booking.com
@@ -82,8 +84,8 @@ How to search, filter and read prices is in `references/booking.md`. Keep the sa
 
 Per city, one table sorted by best overall fit (not cheapest), with the platform as a column:
 
-| # | Logement | Plateforme | Quartier | Total séjour | /mois | Note (avis) | Cuisine | Lave-linge | Bureau | Transport | Annulation | Lien |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| # | Logement | Plateforme | Quartier | Total séjour | /mois | Note (avis) | Cuisine | Lave-linge | Bureau | Transport | Annulation | Paiement | Lien |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 
 Then **top 3 with one line each on why** (and the one thing to check with the host before booking — e.g. "électricité facturée en plus", "lave-linge partagé"). If hotels were benchmarked, add one line: "hôtels 8/10+ équivalents : X € pour le séjour (+Y % vs top 1), sans cuisine". End with what the search did *not* cover (other platforms, neighbourhoods skipped).
 
