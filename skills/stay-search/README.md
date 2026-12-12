@@ -37,7 +37,7 @@ git clone https://github.com/mouhradBendjillali/trip-planner
 cp -r trip-planner/skills/stay-search ~/.claude/skills/   # or ~/.agents/skills/ for Codex
 ```
 
-Then ask your agent something like *"find me a condo in Ari, Bangkok, 9 Jan – 20 Feb, around €1,500/month, with a desk"*, or invoke it directly with `/trip-planner:stay-search` (Claude Code) or `$stay-search` (Codex).
+Then ask your agent something like *"find me a condo in Ari, Bangkok, for February, around €1,500/month, with a desk"*, or invoke it directly with `/trip-planner:stay-search` (Claude Code) or `$stay-search` (Codex).
 
 ## Files
 

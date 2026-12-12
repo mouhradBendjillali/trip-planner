@@ -8,7 +8,7 @@ Checked Nov 2026.
 https://www.google.com/travel/flights?q=Flights%20to%20<TO>%20from%20<FROM>%20on%20YYYY-MM-DD%20one%20way%202%20adults%20<Airline>&curr=EUR&hl=en&gl=ES
 ```
 
-- `<FROM>` / `<TO>`: IATA codes (MAD, BKK, NRT…). Add the airline name (`Qatar%20Airways`, `Thai%20Airways`) to filter, or drop it.
+- `<FROM>` / `<TO>`: IATA codes (CDG, HND, JFK…). Add the airline name (`Air%20France`, `Japan%20Airlines`) to filter, or drop it.
 - `hl=en` keeps the parsing stable; `curr` sets the currency; `gl` sets the market (prices can differ by market).
 
 ## Consent page
@@ -28,7 +28,7 @@ Each result is an `li`. One `browser_evaluate` is enough:
   .join('\n')
 ```
 
-A row reads like `10:15 PM – 7:25 PM+1 Qatar Airways 15 hr 10 min MAD–BKK 1 stop 2 hr 30 min DOH … €1,110`. The price is for all travellers in the query.
+A row reads like `9:50 AM – 6:50 AM+1 Air France 13 hr CDG–HND Nonstop … €1,275`. The price is for all travellers in the query.
 
 ## Price insights
 
@@ -42,5 +42,5 @@ The "typical price" panel is behind a button with `aria-label="More details"`. C
 - Checked bags are often not shown; treat bags as unverified until the airline's fare page.
 
 - Several fares can share a departure time (different connections at the hub); match on departure time **and** duration/layover.
-- Google sometimes suggests a cheaper nearby date in a banner ("Thu, Mar 25 – €1,022"); report it, but check it against the user's work days.
+- Google sometimes suggests a cheaper nearby date in a banner ("Thu, Mar 4 – €1,090"); report it, but check it against the user's work days.
 - Close the browser and delete `.playwright-mcp/` in the working directory when done.

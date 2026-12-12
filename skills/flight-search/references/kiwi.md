@@ -30,7 +30,7 @@ The server answers stateless JSON-RPC over HTTP, which is what `scripts/track.py
 ```bash
 curl -s https://mcp.kiwi.com \
   -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search-flight","arguments":{"flyFrom":"MAD","flyTo":"BKK","departureDate":"08/01/2027","adults":2,"currency":"EUR"}}}'
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search-flight","arguments":{"flyFrom":"CDG","flyTo":"Tokyo","departureDate":"09/03/2027","adults":1,"currency":"EUR"}}}'
 ```
 
 The reply is server-sent events: take the `data: ` line, parse it, and read `result.structuredContent` (or `result.content[0].text` as JSON).

@@ -13,7 +13,7 @@
 
 | Field | Meaning |
 |---|---|
-| `id` | unique key, e.g. `MAD-BKK-0108` |
+| `id` | unique key, e.g. `CDG-TYO-0309` |
 | `label` | shown in the log and notifications |
 | `flyFrom`, `flyTo` | IATA code or city |
 | `date` | `dd/mm/yyyy` |
