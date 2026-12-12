@@ -15,7 +15,7 @@ Reply in the user's language. Never book, pay or hold a fare on the user's behal
 |---|---|
 | **Home city / airport** | required — every suggestion starts from here (and nearby airports within ~2 h) |
 | Legs | from the trip plan, or ask: one-way, return, multi-city |
-| Dates | fixed or flexible (± days per leg); fixed points (event, visa limit, last day off) |
+| Dates | fixed or flexible (± days per leg); fixed points (event, visa limit, last day off), and each traveller's own limits: maximum trip length of their travel insurance (often 90 days, counted from leaving home), a companion's positioning flights from another city |
 | Travellers | 2 adults; ages if children |
 | **Layovers** | direct only / ≤ N hours / long layover welcome to visit a city; airports or countries to avoid |
 | **Times** | night flights OK? earliest departure, latest arrival |
@@ -32,17 +32,21 @@ Before pricing every leg, think like a travel agent:
 
 - **Direction of a multi-city trip.** For A → B … → C → A, price both directions of the long-haul pair (fly into the far end and back from the near one, and the reverse). One direction is often much cheaper.
 - **Multi-city ticket vs separate one-ways.** Price the long-haul legs as one multi-city ticket on the airline's site and as separate one-ways; multi-city is often cheaper and easier to change. Flag self-transfer itineraries (separate tickets, missed connection = your problem).
+- **Open-jaw: entry and exit cities.** In the far country, price each plausible entry and exit city (e.g. Tokyo, Osaka, Fukuoka). Entry can cost the same everywhere while exit differs by hundreds.
 - **Home airport and alternatives.** Check nearby airports and hubs the user can reach cheaply (e.g. a low-cost hop to a hub with better long-haul fares), but count the extra night, train and risk.
-- **Layovers.** Respect the user's maximum; propose a long layover only if they like stopovers. Warn about connections under ~1 h 15 for long-haul, and night connections.
+- **Layovers.** Respect the user's maximum; propose a long layover only if they like stopovers. Warn about connections under ~1 h 15 for long-haul, and night connections. The same flight time can have a different connection on another date (1 h 15 one day, 50 min the next): check it per date, and for a short one say what the next onward flight is and what a miss would cost (a day of work, a night).
 - **Work time zone.** Convert every departure and arrival into the user's working time zone (mind DST changes during the trip). Say which flights fall inside work hours or require a day off, and which ones land in time to work the next day. When the choice depends on someone else (a manager), present scenarios.
+- **Night departures (00:00–03:00).** State them as "night of Wed to Thu", give the hotel checkout date (the evening before), and warn the user to pick the later calendar date when booking.
 
 ## Step 3 — Search and price
 
-Use both sources; their prices differ.
+Use both sources; their prices differ. Before settling a leg, scan ±3–5 days around it: prices have cliffs (a return can jump by hundreds from one day to the next). When the cheapest day is a workday, express the saving against the day off it costs.
 
 - **Kiwi** — the `search-flight` tool of the Kiwi.com MCP server (`https://mcp.kiwi.com`; in Claude Code: `mcp__kiwi-com-flight-search__search-flight`). Good for wide searches: flexible dates (`departureDateFlexDays`), time windows (`dtime_from`/`dtime_to`), layover length (`stopover_from`/`stopover_to`, `max_sector_stopovers`), airlines (`select_airlines`), bags (`adults_hold_bags`), `allow_self_transfer: false` for protected connections. Dates are `dd/mm/yyyy`. Prices vary by 30–40 € between two calls and include occasional outliers — never decide on one Kiwi reading. Details in `references/kiwi.md`.
 - **Google Flights** (browser, Playwright MCP) — closer to the airline's own price, and gives the "typical price" range and whether today's price is low, typical or high. URL patterns and parsing in `references/google-flights.md`.
-- **The airline's site** — the price that counts. Ask the user to confirm there before paying, and to compare multi-city vs one-ways there.
+- **The airline's site** — the price that counts. Airline and meta-search sites often block automated browsing; don't try to work around it. Give the user the **number to beat** (the sum of the one-ways found) and the manual steps to compare multi-city vs one-ways there.
+
+When the user filters on full-service airlines, still show the cheapest nonstop low-cost option once, **with bags added**, as an explicit trade-off (same route and hour, e.g. 387 € vs 716 € for two).
 
 For each leg report: flights (numbers, local times, work-time-zone times if relevant), duration, layovers, price for all travellers, bags included, fare class if known, and where to book.
 
@@ -63,4 +67,4 @@ If the user wants to wait, offer the tracker in `scripts/` (stdlib Python, no AP
 
 ## Step 6 — Booking checklist
 
-Before the user pays, remind them to check: names exactly as on passports, checked bags included, change and refund rules of the fare class, seat choice (extra legroom only where it matters, usually the longest leg), loyalty numbers for each traveller (miles go to the traveller's own account), and paying with the card that carries their travel insurance. Once booked, record flight numbers, price paid and fare class in the trip page.
+Before the user pays, remind them to check: names exactly as on passports, proof of onward travel if they enter a country on a one-way ticket (check that country's rule), totals compared **without** paid seats (seat fees hide inside the ticket price), checked bags included, change and refund rules of the fare class, seat choice (extra legroom only where it matters, usually the longest leg), loyalty numbers for each traveller (miles go to the traveller's own account), and paying with the card that carries their travel insurance. Once booked, record flight numbers, price paid and fare class in the trip page.

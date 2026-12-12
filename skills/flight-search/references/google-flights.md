@@ -36,6 +36,11 @@ The "typical price" panel is behind a button with `aria-label="More details"`. C
 
 ## Pitfalls
 
+- Prices are for **all travellers** in the query, not per person.
+- The page localises to the network's country; always force `hl` and `curr` in the URL.
+- Multi-city pricing on Google can be absurd (several times the real fare); price the legs as one-ways and compare multi-city on the airline's site.
+- Checked bags are often not shown; treat bags as unverified until the airline's fare page.
+
 - Several fares can share a departure time (different connections at the hub); match on departure time **and** duration/layover.
 - Google sometimes suggests a cheaper nearby date in a banner ("Thu, Mar 25 – €1,022"); report it, but check it against the user's work days.
 - Close the browser and delete `.playwright-mcp/` in the working directory when done.
