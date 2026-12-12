@@ -15,7 +15,7 @@ Reply in the user's language. Never book, pay or hold a fare on the user's behal
 |---|---|
 | **Home city / airport** | required — every suggestion starts from here (and nearby airports within ~2 h) |
 | Legs | from the trip plan, or ask: one-way, return, multi-city |
-| Dates | fixed or flexible (± days per leg); fixed points (event, visa limit, last day off), and each traveller's own limits: maximum trip length of their travel insurance (often 90 days, counted from leaving home), a companion's positioning flights from another city |
+| Dates | fixed or flexible (± days per leg); fixed points (event, visa limit, last day off, each traveller's insurance or visa limit from `trip-brief`); a companion starting from another city gets their own legs |
 | Travellers | 2 adults; ages if children |
 | **Layovers** | direct only / ≤ N hours / long layover welcome to visit a city; airports or countries to avoid |
 | **Times** | night flights OK? earliest departure, latest arrival |

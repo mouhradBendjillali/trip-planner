@@ -15,7 +15,7 @@ Ask in one message, grouped, with defaults the user can accept. Skip anything th
 
 | Topic | Questions | Default |
 |---|---|---|
-| **Travellers** | How many, ages (children change fares and room types), names only if useful later | 2 adults |
+| **Travellers** | How many, ages (children change fares and room types), names only if useful later. Does everyone leave from the same city and on the same dates? A companion starting elsewhere needs their own positioning flights | 2 adults, same start |
 | **Home** | City / airport they leave from and come back to — it drives every flight suggestion | required |
 | **Destinations** | Fixed list, a region to explore, or "suggest" | required |
 | **Dates** | Fixed or flexible (± days), total length, fixed points (an event, a wedding, a visa limit) | required |
@@ -23,7 +23,7 @@ Ask in one message, grouped, with defaults the user can accept. Skip anything th
 | **Accommodation** | Type: whole apartment, hotel, guesthouse/ryokan, mix by stage. Must-haves (kitchen, washer, desk, private bath, breakfast…) | by length: ≥ 3 weeks → apartment, shorter → hotel or apartment |
 | **Flights** | Direct only or layovers OK (max hours, long layover to visit a city), night flights OK, cabin, checked bags, airlines or alliances to prefer/avoid, loyalty programmes | economy, 1 checked bag, layovers ≤ 4 h |
 | **Work** | Remote work during the trip? Which time zone and hours, which days off are available | no |
-| **Constraints** | Nationalities (visas, length-of-stay rules), religious or cultural periods (Ramadan, Golden Week, cherry blossom, monsoon), mobility, pets | — |
+| **Constraints** | Per traveller: nationality (visas, length-of-stay rules) and the maximum trip length their travel insurance covers (often 90 days, counted from leaving home; card insurance may also require the trip to start and end in the country of residence). For everyone: religious or cultural periods (Ramadan, Golden Week, cherry blossom, monsoon), mobility, pets | — |
 | **Money** | Cards and programmes (fees abroad, travel insurance tied to the card, points), and cash flow: book everything now, or lock prices now and pay later | ask |
 | **Output** | Where to keep the plan: a Notion page, a Markdown file, or just the conversation | ask once |
 
