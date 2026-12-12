@@ -1,44 +1,46 @@
-# stay-skills
+# trip-planner
 
-Agent skills for **slow travel**, packaged as a plugin for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex): finding a place to *live* for a few weeks or months abroad, not a hotel room for a weekend.
+Agent skills to **plan a trip end to end**, packaged as a plugin for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex): a short intake, the right place to stay at each stage, flights from your home city that fit how you like to fly and your working hours, and one trip page with the budget and a calendar of when each payment is due.
 
 | Skill | What it does |
 |---|---|
-| [`condo-search`](skills/condo-search/) | Whole apartments for 3 weeks to 3 months on Airbnb and Booking.com. It ranks them on total stay cost and daily-life fit (kitchen, washer, desk, transit), knows local stay-length rules (Thailand 30+ nights, Japan minpaku numbers), and benchmarks hotels. |
-| [`monthly-mansion`](skills/monthly-mansion/) | Furnished monthly rentals in Japan (マンスリーマンション). It reads the providers' Japanese price sheets and turns each quote into one total comparable with Airbnb. |
+| [`trip-brief`](skills/trip-brief/) | Start here. Intake (home city, dates, budget, work hours, stay and flight preferences, cash flow), itinerary proposal, then runs the two skills below and assembles the trip page. |
+| [`stay-search`](skills/stay-search/) | Accommodation on Airbnb and Booking.com. Asks the type of stay first (apartment, hotel, guesthouse/ryokan), knows local stay-length rules, benchmarks hotels, and reports cancellation and payment terms (pay now, later, on site). |
+| [`flight-search`](skills/flight-search/) | Flights from your home city: routing suggestions (trip direction, multi-city vs one-ways), layover and night-flight preferences, work-time-zone check, Kiwi + Google Flights, when to book, and a price tracker with drop alerts. |
+| [`monthly-mansion`](skills/monthly-mansion/) | Furnished monthly rentals in Japan (マンスリーマンション): reads the providers' Japanese price sheets and turns each quote into one total. |
 
 ## Install
 
 **Claude Code** (plugin):
 
 ```
-/plugin marketplace add mouhradBendjillali/stay-skills
-/plugin install stay-skills@stay-skills
+/plugin marketplace add mouhradBendjillali/trip-planner
+/plugin install trip-planner@trip-planner
 ```
 
 **Codex** (plugin):
 
 ```bash
-codex plugin marketplace add mouhradBendjillali/stay-skills
+codex plugin marketplace add mouhradBendjillali/trip-planner
 ```
 
-Then run `codex`, open `/plugins` and install `stay-skills`. Start a new session to use the skills.
+Then run `codex`, open `/plugins` and install `trip-planner`. Start a new session to use the skills.
 
 **Any agent that reads `SKILL.md` folders** (manual copy):
 
 ```bash
-git clone https://github.com/mouhradBendjillali/stay-skills
-cp -r stay-skills/skills/condo-search stay-skills/skills/monthly-mansion ~/.claude/skills/   # Claude Code
-cp -r stay-skills/skills/condo-search stay-skills/skills/monthly-mansion ~/.agents/skills/   # Codex
+git clone https://github.com/mouhradBendjillali/trip-planner
+cp -r trip-planner/skills/* ~/.claude/skills/   # Claude Code
+cp -r trip-planner/skills/* ~/.agents/skills/   # Codex
 ```
 
-Requires the Playwright MCP server in your agent. The Airbnb MCP server ([`@openbnb/mcp-server-airbnb`](https://github.com/openbnb-org/mcp-server-airbnb)) is optional. `monthly-mansion` reuses files from `condo-search`, so install both.
+Requires the Playwright MCP server; `flight-search` also uses the Kiwi.com MCP server (`https://mcp.kiwi.com`, no key). The Airbnb MCP server ([`@openbnb/mcp-server-airbnb`](https://github.com/openbnb-org/mcp-server-airbnb)) is optional. The skills reference each other, so install them together.
 
-Then just ask, e.g. *"find me a condo in Ari, Bangkok, for February, ~€1,500/month, with a desk"*. To call a skill directly: `/stay-skills:condo-search` in Claude Code, `$condo-search` in Codex.
+Then just ask, e.g. *"help me plan 6 weeks in Japan in March from Paris, mid-range budget, I work on London hours"*, or a single part: *"find me a condo in Ari, Bangkok, for February, ~€1,500/month, with a desk"*. To call a skill directly: `/trip-planner:trip-brief` in Claude Code, `$trip-brief` in Codex.
 
 ## How they were built
 
-- [Part 1: condo-search, and what to do when the Airbnb MCP breaks]({{DEVTO_ARTICLE_1_URL}})
+- [Part 1: stay-search, and what to do when the Airbnb MCP breaks]({{DEVTO_ARTICLE_1_URL}})
 - [Part 2: decoding Japanese monthly-mansion prices]({{DEVTO_ARTICLE_2_URL}})
 - [The story: planning an 80-day trip with two Claude Code agents]({{PORTFOLIO_ARTICLE_URL}})
 

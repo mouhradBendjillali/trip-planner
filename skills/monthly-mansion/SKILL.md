@@ -1,6 +1,6 @@
 ---
 name: monthly-mansion
-description: Use when the user wants a furnished monthly rental in Japan — "cherche une monthly mansion à Tokyo", "un appart meublé pour 5 semaines à Osaka", "monthly apartment Tokyo", "マンスリーマンション", or a condo-search stay in Japan of about 1 month or more. Browses the monthly-mansion and furnished-apartment providers (Playwright), decodes Japanese pricing (daily rates, cleaning, contract and utility fees) into a total stay cost, and compares with Airbnb and Booking.com (via condo-search).
+description: Use when the user wants a furnished monthly rental in Japan — "cherche une monthly mansion à Tokyo", "un appart meublé pour 5 semaines à Osaka", "monthly apartment Tokyo", "マンスリーマンション", or a stay-search stay in Japan of about 1 month or more. Browses the monthly-mansion and furnished-apartment providers (Playwright), decodes Japanese pricing (daily rates, cleaning, contract and utility fees) into a total stay cost, and compares with Airbnb and Booking.com (via stay-search).
 ---
 
 # Monthly mansion (Japan)
@@ -11,7 +11,7 @@ Reply in the user's language.
 
 ## Step 1 — Brief
 
-Same as `condo-search` (city, dates, guests, budget, must-haves, neighbourhoods — see `../condo-search/references/neighborhoods.md` for Tokyo). Add:
+Same as `stay-search` (city, dates, guests, budget, must-haves, neighbourhoods — see `../stay-search/references/neighborhoods.md` for Tokyo). Add:
 
 - **Size:** ask for a minimum m² (two people: 25 m²+ is comfortable).
 - **Bed:** double/semi-double vs two singles vs futon.
@@ -62,11 +62,11 @@ Watch for:
 
 ## Step 4 — Compare and report
 
-Use the same table as `condo-search`, adding **m²**, **layout** and **provider**. If the user also wants Airbnb or Booking.com results, run `condo-search` for the same dates and merge everything into one table sorted by fit, with the platform as a column.
+Use the same table as `stay-search`, adding **m²**, **layout** and **provider**. If the user also wants Airbnb or Booking.com results, run `stay-search` for the same dates and merge everything into one table sorted by fit, with the platform as a column.
 
 Top 3 with one line each on why, and what to ask the provider before booking. Never submit a booking form or an inquiry on the user's behalf.
 
-Be honest about fit: monthly mansions win for **one city, one month or more**. If the user's plan is 1–2 weeks per city, say so and lean on `condo-search` instead. Cheap units are often small and basic — show m² and point to the photos when the user asked for a certain standing.
+Be honest about fit: monthly mansions win for **one city, one month or more**. If the user's plan is 1–2 weeks per city, say so and lean on `stay-search` instead. Cheap units are often small and basic — show m² and point to the photos when the user asked for a certain standing.
 
 If the user wants to keep the result, save it where they want it (a Markdown file, a Notion page, …) — ask once if they haven't said.
 

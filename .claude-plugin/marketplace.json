@@ -1,15 +1,15 @@
 {
-  "name": "stay-skills",
+  "name": "trip-planner",
   "owner": {
     "name": "Mouhrad Bendjillali"
   },
   "plugins": [
     {
-      "name": "stay-skills",
+      "name": "trip-planner",
       "source": "./",
-      "description": "Skills for slow travel: find a whole apartment for 3 weeks to 3 months (Airbnb + Booking.com, ranked on total cost and daily-life fit, hotel benchmark) and furnished monthly rentals in Japan.",
-      "version": "1.0.0"
+      "description": "Plan a trip end to end: an intake (home city, dates, budget, work hours, stay and flight preferences), accommodation search on Airbnb and Booking.com, flight search with routing suggestions and price tracking, and one trip page with budget and payment calendar.",
+      "version": "2.0.0"
     }
   ],
-  "description": "Skills for slow travel: monthly apartments abroad and furnished monthly rentals in Japan."
+  "description": "Trip planning skills: intake, accommodation, flights, Japan monthly rentals."
 }

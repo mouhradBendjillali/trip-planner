@@ -1,12 +1,12 @@
-# condo-search
+# stay-search
 
-An agent skill for [Claude Code](https://claude.com/claude-code) and Codex that finds a **whole apartment for a stay of 3 weeks to 3 months** and ranks listings the way you would if you were going to *live* there: total cost of the stay, a real kitchen, a washer, a place to work, and a station and a supermarket within walking distance.
+An agent skill for [Claude Code](https://claude.com/claude-code) and Codex that finds **where to stay** on each stage of a trip. It asks the type of stay first (whole apartment, hotel, guesthouse or ryokan) and ranks options on what matters for that stay: for a few weeks or months, daily life (total cost, kitchen, washer, desk, transit, supermarket); for a few nights, location, comfort and the feature you want (private onsen, view, breakfast). Every option comes with its cancellation deadline and **when the money is due**: at booking, later on a given date, or on site.
 
-> Part of [stay-skills](https://github.com/mouhradBendjillali/stay-skills). For Japan, pair it with [`monthly-mansion`](../monthly-mansion/).
+> Part of [trip-planner](https://github.com/mouhradBendjillali/trip-planner). For a whole trip, start with [`trip-brief`](../trip-brief/); for monthly rentals in Japan, add [`monthly-mansion`](../monthly-mansion/).
 
 ## What it does
 
-1. **Brief.** Asks only for what is missing: city, dates, guests, budget (monthly or total), must-haves, neighbourhoods. It suggests neighbourhoods from `references/neighborhoods.md` and lets you cut the list.
+1. **Brief.** Asks only for what is missing: city, dates, **type of stay**, guests, budget (monthly or total), must-haves, cash flow (pay now or later), neighbourhoods. It suggests neighbourhoods from `references/neighborhoods.md` and lets you cut the list.
 2. **Checks the dates against stay-length rules** before searching:
    - 28+ nights unlocks Airbnb's monthly discount. If you're at 25–27 nights, it also shows the 28-night price.
    - **Thailand:** condo rentals under 30 days are generally illegal, so it aims for 30+ nights.
@@ -30,14 +30,14 @@ It never books and never contacts a host.
 
 ## Install
 
-Install the [stay-skills plugin](https://github.com/mouhradBendjillali/stay-skills#install) (Claude Code or Codex), or copy the skill folders by hand:
+Install the [trip-planner plugin](https://github.com/mouhradBendjillali/trip-planner#install) (Claude Code or Codex), or copy the skill folders by hand:
 
 ```bash
-git clone https://github.com/mouhradBendjillali/stay-skills
-cp -r stay-skills/skills/condo-search ~/.claude/skills/   # or ~/.agents/skills/ for Codex
+git clone https://github.com/mouhradBendjillali/trip-planner
+cp -r trip-planner/skills/stay-search ~/.claude/skills/   # or ~/.agents/skills/ for Codex
 ```
 
-Then ask your agent something like *"find me a condo in Ari, Bangkok, 9 Jan – 20 Feb, around €1,500/month, with a desk"*, or invoke it directly with `/stay-skills:condo-search` (Claude Code) or `$condo-search` (Codex).
+Then ask your agent something like *"find me a condo in Ari, Bangkok, 9 Jan – 20 Feb, around €1,500/month, with a desk"*, or invoke it directly with `/trip-planner:stay-search` (Claude Code) or `$stay-search` (Codex).
 
 ## Files
 

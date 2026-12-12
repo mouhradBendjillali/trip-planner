@@ -1,11 +1,11 @@
 {
-  "name": "stay-skills",
+  "name": "trip-planner",
   "interface": {
-    "displayName": "Stay skills"
+    "displayName": "Trip planner"
   },
   "plugins": [
     {
-      "name": "stay-skills",
+      "name": "trip-planner",
       "source": {
         "source": "local",
         "path": "./"

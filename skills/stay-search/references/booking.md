@@ -39,7 +39,7 @@ Booking may redirect to `.en-gb.html`; prices stay in EUR. Wait ~5 s, then read 
 [...document.querySelectorAll('#hprt-table tbody tr')].map(r => r.innerText.replace(/\s+/g, ' ').slice(0, 260))
 ```
 
-Room-type rows come first ("Standard Twin Room with Private Hot Spring …"), followed by one row per rate: total price, board ("Very good breakfast included"), cancellation ("Free cancellation before 9 February 2027"), payment ("No prepayment needed"). Report the cheapest **refundable** rate and the cheapest overall, per room type the user cares about.
+Room-type rows come first ("Standard Twin Room with Private Hot Spring …"), followed by one row per rate: total price, board ("Very good breakfast included"), cancellation ("Free cancellation before 9 February 2027"), payment ("No prepayment needed"). Report the cheapest **refundable** rate and the cheapest overall, per room type the user cares about. Each rate row also says **when it is paid**: "Aucun prépaiement requis - Payez sur place" (nothing before the stay; Booking keeps the card as a guarantee and the property may pre-authorise it), "Payez en ligne" (charged at booking), or "Partiellement remboursable". Report it with the price — users often want to lock a rate now and pay later.
 
 For apartments, check the facilities list for kitchen, washing machine and desk — Booking's "apartment" can be a studio with a kitchenette.
 

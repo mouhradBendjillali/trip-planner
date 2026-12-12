@@ -1,11 +1,11 @@
 ---
-name: condo-search
-description: Use when the user wants to rent a whole apartment/condo for a multi-week or monthly stay abroad — "trouve-moi un condo à Bangkok", "cherche un appart pour un mois à Lisbonne", "find me a monthly rental in Mexico City", "je veux tester la vie quotidienne à X", "compare des logements pour mon séjour", "est-ce qu'un hôtel vaut le coup à ce prix ?" — to live like a local rather than stay in a hotel. Searches Airbnb (MCP or Playwright) and Booking.com (apartments, plus hotels as a benchmark) and compares listings on total stay cost and daily-life fit. For furnished monthly rentals in Japan, also use the monthly-mansion skill.
+name: stay-search
+description: Use when the user needs accommodation for a trip — a whole apartment for a few weeks or months ("trouve-moi un condo à Bangkok", "un appart pour un mois à Lisbonne", "find me a monthly rental in Mexico City", "je veux tester la vie quotidienne à X"), a hotel, guesthouse or ryokan ("un bel hôtel à Kyoto pour 3 nuits", "un ryokan avec onsen privé"), or a comparison ("compare des logements pour mon séjour", "est-ce qu'un hôtel vaut le coup à ce prix ?"). Asks the type of stay first, searches Airbnb and Booking.com (MCP or Playwright), and ranks options on total stay cost, fit for the trip, cancellation and payment terms (pay now, pay later, pay on site). For furnished monthly rentals in Japan, also use monthly-mansion; for a whole trip, start with trip-brief.
 ---
 
-# Condo search
+# Stay search
 
-Find a whole apartment for a stay of roughly 3 weeks to 3 months, ranked on what matters when you *live* somewhere: total cost, a real kitchen, a washer, a place to work, and a neighbourhood with a supermarket and a train station within walking distance — not on hotel criteria.
+Find where to sleep for each stage of a trip, ranked on what matters for *that* stay: for a month-long stay, daily life (kitchen, washer, desk, transit, supermarket); for a few nights, location, comfort and the special thing the user wants (private bath, view, breakfast). Always on the total cost of the stay and on when the money is due — not on nightly rates.
 
 Reply in the user's language.
 
@@ -14,10 +14,12 @@ Reply in the user's language.
 | Field | Default if not given |
 |---|---|
 | City + dates | required |
+| **Type of stay** | ask first: whole apartment, hotel, guesthouse / ryokan / B&B, or "show me both". Default by length: ≥ 3 weeks → apartment, ≤ 1 week → hotel or apartment |
 | Guests | 2 adults |
 | Budget | ask — as a **monthly** or **total** figure, with currency |
-| Must-haves | kitchen, washer, wifi, AC (hot climates) / heating (cold climates) |
-| Nice-to-haves | dedicated workspace, gym/pool, balcony, elevator |
+| Must-haves | apartment: kitchen, washer, wifi, AC / heating; hotel: rating floor (8+ or 9+), breakfast or not, room type (twin/double), private bath or onsen if wanted |
+| Nice-to-haves | dedicated workspace, gym/pool, balcony, elevator, view, late checkout |
+| Cash flow | pay now, or lock now and pay later / on site — shapes which offers to favour |
 | Neighbourhoods | propose 3–4 from `references/neighborhoods.md` (or research them) and let the user cut |
 | Platforms | Airbnb + Booking.com; ask once about loyalty status (Booking Genius level) or card/hotel programmes worth checking |
 
@@ -30,7 +32,10 @@ Before searching, check the dates against the rules below and tell the user if s
 - **Japan:** any short-term rental must show a minpaku registration number (or a hotel/ryokan licence) on the listing. No number → drop it. For 1+ month in one city, also run the `monthly-mansion` skill — often cheaper and legally simpler.
 - Elsewhere, look up the local short-term-rental rules once (one WebSearch) and mention them only if they constrain the search.
 
-## Step 2 — Search Airbnb
+## Step 2 — Search Airbnb (apartments)
+
+For hotels, guesthouses and ryokans, go straight to Step 4 — Booking.com is the main source — and keep Airbnb only for unique stays the user asks about.
+
 
 Run **one search per neighbourhood** rather than one per city: city-wide results are dominated by tourist areas. Collect ~15 candidates per neighbourhood or stop when results stop being relevant.
 
@@ -71,9 +76,9 @@ Drop listings with < 10 reviews or rating < 4.6, unless the user is fine with ne
 - **Payment:** what is paid at booking, what is charged later and on which date, and what is paid on site (from the checkout page above; on Booking, "Aucun prépaiement requis - Payez sur place" in the room table).
 - **Long-stay policy:** cancellation policy and deadline, electricity billed separately (common in Thailand — note the per-unit rate if given), deposit.
 
-## Step 4 — Compare with Booking.com
+## Step 4 — Booking.com (hotels, and a comparison for apartments)
 
-Run this unless the user only wants Airbnb. Two purposes:
+For a hotel, guesthouse or ryokan stay, this is the main search: same brief, rating floor from Step 1, room type, board, and the special feature (private onsen, view) as a filter you check in the room table. For apartment stays, run it unless the user only wants Airbnb. Two purposes:
 
 1. **Apartments on Booking** — some aparthotels and serviced apartments are only there, and short stays (≤ 2 weeks, common in Japan) can be cheaper than Airbnb once Airbnb's fees are in.
 2. **Hotel benchmark** — the user often asks "is a hotel worth it at this price?". Price 3–5 well-rated hotels for the same dates so the answer is a number, not an opinion.
@@ -86,6 +91,8 @@ Per city, one table sorted by best overall fit (not cheapest), with the platform
 
 | # | Logement | Plateforme | Quartier | Total séjour | /mois | Note (avis) | Cuisine | Lave-linge | Bureau | Transport | Annulation | Paiement | Lien |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+For hotels, guesthouses and ryokans, replace Cuisine / Lave-linge / Bureau with **Chambre** (type, m²), **Repas** (breakfast, dinner) and **Atout** (private onsen, view…), and drop /mois.
 
 Then **top 3 with one line each on why** (and the one thing to check with the host before booking — e.g. "électricité facturée en plus", "lave-linge partagé"). If hotels were benchmarked, add one line: "hôtels 8/10+ équivalents : X € pour le séjour (+Y % vs top 1), sans cuisine". End with what the search did *not* cover (other platforms, neighbourhoods skipped).
 

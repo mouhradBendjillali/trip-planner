@@ -1,0 +1,14 @@
+[
+  {
+    "id": "MAD-BKK-0108",
+    "label": "Madrid → Bangkok, Fri 8 Jan 22:15 (Qatar)",
+    "flyFrom": "MAD",
+    "flyTo": "BKK",
+    "date": "08/01/2027",
+    "depart": "2027-01-08T22:15",
+    "airline": "QR",
+    "adults": 2,
+    "currency": "EUR",
+    "no_self_transfer": true
+  }
+]

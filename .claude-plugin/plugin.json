@@ -1,20 +1,21 @@
 {
-  "name": "stay-skills",
-  "version": "1.0.0",
-  "description": "Skills for slow travel: find a whole apartment for 3 weeks to 3 months (Airbnb + Booking.com, ranked on total cost and daily-life fit, hotel benchmark) and furnished monthly rentals in Japan.",
+  "name": "trip-planner",
+  "version": "2.0.0",
+  "description": "Plan a trip end to end: an intake (home city, dates, budget, work hours, stay and flight preferences), accommodation search on Airbnb and Booking.com, flight search with routing suggestions and price tracking, and one trip page with budget and payment calendar.",
   "author": {
     "name": "Mouhrad Bendjillali",
     "url": "https://github.com/mouhradBendjillali"
   },
-  "homepage": "https://github.com/mouhradBendjillali/stay-skills",
-  "repository": "https://github.com/mouhradBendjillali/stay-skills",
+  "homepage": "https://github.com/mouhradBendjillali/trip-planner",
+  "repository": "https://github.com/mouhradBendjillali/trip-planner",
   "license": "MIT",
   "keywords": [
     "travel",
+    "trip-planning",
+    "flights",
     "airbnb",
     "booking",
     "japan",
-    "apartment",
     "skills"
   ]
 }
