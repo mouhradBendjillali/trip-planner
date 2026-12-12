@@ -1,6 +1,6 @@
 # trip-planner
 
-**English** · [Français](README.fr.md) · [Español](README.es.md) · [日本語](README.ja.md)
+**English** · [Français](README.fr.md) · [Español](README.es.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md)
 
 Agent skills to **plan a trip end to end**, packaged as a plugin for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex): a short intake, the right place to stay at each stage, flights from your home city that fit how you like to fly and your working hours, and one trip page with the budget and a calendar of when each payment is due.
 
@@ -42,7 +42,7 @@ Then just ask, e.g. *"help me plan 6 weeks in Japan in March from Paris, mid-ran
 
 ## Languages
 
-The skills reply in the language you write in. Their trigger phrases cover English and French (plus Japanese for `monthly-mansion`); other languages work too, the agent just matches on meaning. Contributions of translations and trigger phrases are welcome.
+The skills reply in the language you write in. Their trigger phrases cover English, French, Spanish, Japanese and Chinese; other languages work too, the agent just matches on meaning. Contributions of translations and trigger phrases are welcome.
 
 ## Scraping
 

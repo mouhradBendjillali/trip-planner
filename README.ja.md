@@ -1,6 +1,6 @@
 # trip-planner
 
-[English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · **日本語**
+[English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · **日本語** · [中文](README.zh-CN.md)
 
 **旅行の計画を最初から最後まで**手伝うエージェント用スキル集です。[Claude Code](https://claude.com/claude-code) と [Codex](https://developers.openai.com/codex) のプラグインとして配布しています。短いヒアリング、各滞在地に合った宿、出発都市から旅のスタイルと勤務時間に合う航空便、そして予算と支払い予定をまとめた旅行ページを作ります。
 
@@ -42,7 +42,7 @@ Playwright の MCP サーバーが必要です。`flight-search` は Kiwi.com �
 
 ## 言語
 
-スキルは入力された言語で返答します。起動フレーズは英語とフランス語（`monthly-mansion` は日本語も）に対応していますが、エージェントは意味で判断するため他の言語でも動作します。翻訳や起動フレーズの追加は歓迎します。
+スキルは入力された言語で返答します。起動フレーズは英語・フランス語・スペイン語・日本語・中国語に対応していますが、エージェントは意味で判断するため他の言語でも動作します。翻訳や起動フレーズの追加は歓迎します。
 
 ## スクレイピングについて
 

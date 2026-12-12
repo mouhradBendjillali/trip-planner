@@ -1,6 +1,6 @@
 ---
 name: trip-brief
-description: Use when the user starts planning a trip or wants a whole trip organised — "aide-moi à planifier mon voyage", "on part 3 mois en Asie", "plan a 2-week trip to Japan", "organise mon tour du monde", "je veux préparer mon voyage de A à Z" — or asks for both flights and accommodation at once. Runs a short intake (travellers, home city, dates, budget, work constraints, stay and flight preferences, cash flow), proposes an itinerary, then hands off to stay-search and flight-search and assembles one trip page with itinerary, flights, stays, budget and payment calendar.
+description: Use when the user starts planning a trip or wants a whole trip organised — "aide-moi à planifier mon voyage", "on part 3 mois en Asie", "plan a 2-week trip to Japan", "organise mon tour du monde", "je veux préparer mon voyage de A à Z" — or asks for both flights and accommodation at once. Runs a short intake (travellers, home city, dates, budget, work constraints, stay and flight preferences, cash flow), proposes an itinerary, then hands off to stay-search and flight-search and assembles one trip page with itinerary, flights, stays, budget and payment calendar. Also in Spanish, Japanese and Chinese: "ayúdame a planificar mi viaje", "organiza mi viaje a Japón", "旅行の計画を手伝って", "日本旅行のプランを立てて", "帮我规划旅行", "安排一次去日本的行程".
 ---
 
 # Trip brief

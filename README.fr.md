@@ -1,6 +1,6 @@
 # trip-planner
 
-[English](README.md) · **Français** · [Español](README.es.md) · [日本語](README.ja.md)
+[English](README.md) · **Français** · [Español](README.es.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md)
 
 Des skills d'agent pour **planifier un voyage de bout en bout**, regroupés en plugin pour [Claude Code](https://claude.com/claude-code) et [Codex](https://developers.openai.com/codex) : un court questionnaire, le bon logement à chaque étape, des vols au départ de votre ville adaptés à votre façon de voyager et à vos horaires de travail, et une page de voyage avec le budget et le calendrier des paiements.
 
@@ -42,7 +42,7 @@ Ensuite, demandez simplement, par exemple *« aide-moi à planifier 6 semaines a
 
 ## Langues
 
-Les skills répondent dans la langue dans laquelle vous écrivez. Leurs phrases de déclenchement couvrent l'anglais et le français (et le japonais pour `monthly-mansion`) ; les autres langues fonctionnent aussi, l'agent se fie au sens. Les contributions de traductions et de phrases de déclenchement sont les bienvenues.
+Les skills répondent dans la langue dans laquelle vous écrivez. Leurs phrases de déclenchement couvrent l'anglais, le français, l'espagnol, le japonais et le chinois ; les autres langues fonctionnent aussi, l'agent se fie au sens. Les contributions de traductions et de phrases de déclenchement sont les bienvenues.
 
 ## Scraping
 

@@ -1,6 +1,6 @@
 ---
 name: flight-search
-description: Use when the user wants flights for a trip — "trouve-moi un vol Paris → Tokyo", "quels vols pour mon tour d'Asie", "cheapest way to get to Bangkok in January", "multi-city Madrid → Bangkok, Tokyo → Madrid", "quand réserver mes billets ?", "surveille le prix de ce vol". Asks the home city and flight preferences (direct or layovers, night flights, bags, cabin, airlines, budget, dates and flexibility), suggests routings from there (direction of a multi-city trip, open-jaw, multi-city vs one-ways), converts times to the user's work time zone, checks Kiwi and Google Flights, advises when to book, and can track prices daily with alerts. For a whole trip, start with trip-brief.
+description: Use when the user wants flights for a trip — "trouve-moi un vol Paris → Tokyo", "quels vols pour mon tour d'Asie", "cheapest way to get to Bangkok in January", "multi-city Madrid → Bangkok, Tokyo → Madrid", "quand réserver mes billets ?", "surveille le prix de ce vol". Asks the home city and flight preferences (direct or layovers, night flights, bags, cabin, airlines, budget, dates and flexibility), suggests routings from there (direction of a multi-city trip, open-jaw, multi-city vs one-ways), converts times to the user's work time zone, checks Kiwi and Google Flights, advises when to book, and can track prices daily with alerts. For a whole trip, start with trip-brief. Also: "búscame un vuelo Madrid → Tokio", "¿cuándo reservar los billetes?", "東京行きの航空券を探して", "いつ予約するのがいい？", "帮我找去东京的机票", "什么时候订机票最便宜".
 ---
 
 # Flight search

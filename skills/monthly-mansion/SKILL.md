@@ -1,6 +1,6 @@
 ---
 name: monthly-mansion
-description: Use when the user wants a furnished monthly rental in Japan — "cherche une monthly mansion à Tokyo", "un appart meublé pour 5 semaines à Osaka", "monthly apartment Tokyo", "マンスリーマンション", or a stay-search stay in Japan of about 1 month or more. Browses the monthly-mansion and furnished-apartment providers (Playwright), decodes Japanese pricing (daily rates, cleaning, contract and utility fees) into a total stay cost, and compares with Airbnb and Booking.com (via stay-search).
+description: Use when the user wants a furnished monthly rental in Japan — "cherche une monthly mansion à Tokyo", "un appart meublé pour 5 semaines à Osaka", "monthly apartment Tokyo", "マンスリーマンション", or a stay-search stay in Japan of about 1 month or more. Browses the monthly-mansion and furnished-apartment providers (Playwright), decodes Japanese pricing (daily rates, cleaning, contract and utility fees) into a total stay cost, and compares with Airbnb and Booking.com (via stay-search). Also: "un piso amueblado por meses en Tokio", "东京月租公寓", "東京で1ヶ月借りられる部屋".
 ---
 
 # Monthly mansion (Japan)
