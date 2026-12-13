@@ -19,7 +19,7 @@ Ask in one message, grouped, with defaults the user can accept. Skip anything th
 | **Home** | City / airport they leave from and come back to — it drives every flight suggestion | required |
 | **Destinations** | Fixed list, a region to explore, or "suggest" | required |
 | **Dates** | Fixed or flexible (± days), total length, fixed points (an event, a wedding, a visa limit) | required |
-| **Budget** | Total or per item (flights / stays / daily spend), and a level: économique, confort, haut de gamme | ask |
+| **Budget** | Total or per item (flights / stays / daily spend), and a level: budget, comfort, high-end | ask |
 | **Accommodation** | Type: whole apartment, hotel, guesthouse/ryokan, mix by stage. Must-haves (kitchen, washer, desk, private bath, breakfast…) | by length: ≥ 3 weeks → apartment, shorter → hotel or apartment |
 | **Flights** | Direct only or layovers OK (max hours, long layover to visit a city), night flights OK, cabin, checked bags, airlines or alliances to prefer/avoid, loyalty programmes | economy, 1 checked bag, layovers ≤ 4 h |
 | **Work** | Remote work during the trip? Which time zone and hours, which days off are available | no |

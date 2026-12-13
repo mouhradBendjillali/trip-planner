@@ -89,12 +89,12 @@ How to search, filter and read prices is in `references/booking.md`. Keep the sa
 
 Per city, one table sorted by best overall fit (not cheapest), with the platform as a column:
 
-| # | Logement | Plateforme | Quartier | Total séjour | /mois | Note (avis) | Cuisine | Lave-linge | Bureau | Transport | Annulation | Paiement | Lien |
+| # | Stay | Platform | Neighbourhood | Total for the stay | /month | Rating (reviews) | Kitchen | Washer | Desk | Transit | Cancellation | Payment | Link |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 
-For hotels, guesthouses and ryokans, replace Cuisine / Lave-linge / Bureau with **Chambre** (type, m²), **Repas** (breakfast, dinner) and **Atout** (private onsen, view…), and drop /mois.
+For hotels, guesthouses and ryokans, replace Kitchen / Washer / Desk with **Room** (type, m²), **Meals** (breakfast, dinner) and **Feature** (private onsen, view…), and drop /month. Translate the headers into the user's language.
 
-Then **top 3 with one line each on why** (and the one thing to check with the host before booking — e.g. "électricité facturée en plus", "lave-linge partagé"). If hotels were benchmarked, add one line: "hôtels 8/10+ équivalents : X € pour le séjour (+Y % vs top 1), sans cuisine". End with what the search did *not* cover (other platforms, neighbourhoods skipped).
+Then **top 3 with one line each on why** (and the one thing to check with the host before booking — e.g. "electricity billed separately", "shared washer"). If hotels were benchmarked, add one line: "comparable hotels rated 8/10+: €X for the stay (+Y% vs the top pick), no kitchen". End with what the search did *not* cover (other platforms, neighbourhoods skipped).
 
 Always give direct links. Never book or contact a host on the user's behalf.
 
