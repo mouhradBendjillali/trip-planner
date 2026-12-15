@@ -48,6 +48,10 @@ cp -r trip-planner/skills/* ~/.agents/skills/   # Codex
 
 这些技能通过浏览器读取 Airbnb 和 Booking.com 的公开页面，仅限个人使用规模。Airbnb 的 `robots.txt` 禁止访问其搜索路径，技能会在越过该限制前先征求你的同意。它们从不预订、不联系房东，也不提交任何表单。
 
+## 参与贡献
+
+欢迎提交 issue 和 pull request。请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)（英文）；安全问题请按 [SECURITY.md](SECURITY.md) 的方式报告。
+
 ## 许可证
 
 MIT

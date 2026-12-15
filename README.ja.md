@@ -48,6 +48,10 @@ Playwright の MCP サーバーが必要です。`flight-search` は Kiwi.com �
 
 これらのスキルは、ブラウザを通じて Airbnb と Booking.com の公開ページを個人利用の範囲で読み取ります。Airbnb の `robots.txt` は検索ページへのアクセスを禁止しているため、スキルは事前に確認を求めます。予約、ホストへの連絡、フォームの送信は一切行いません。
 
+## コントリビュート
+
+Issue とプルリクエストを歓迎します。まず [CONTRIBUTING.md](CONTRIBUTING.md)（英語）をお読みください。セキュリティ上の問題は [SECURITY.md](SECURITY.md) の手順で報告してください。
+
 ## ライセンス
 
 MIT

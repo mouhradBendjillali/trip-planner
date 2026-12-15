@@ -48,6 +48,10 @@ Las skills responden en el idioma en que escribes. Sus frases de activación cub
 
 Estas skills leen páginas públicas de Airbnb y Booking.com mediante un navegador, a escala personal. El `robots.txt` de Airbnb prohíbe su ruta de búsqueda, y las skills te preguntan antes de ignorarlo. Nunca reservan, escriben a un anfitrión ni envían formularios.
 
+## Contribuir
+
+Las issues y los pull requests son bienvenidos. Lee primero [CONTRIBUTING.md](CONTRIBUTING.md) (en inglés); los problemas de seguridad van por [SECURITY.md](SECURITY.md).
+
 ## Licencia
 
 MIT

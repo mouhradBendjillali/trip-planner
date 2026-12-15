@@ -48,6 +48,10 @@ The skills reply in the language you write in. Their trigger phrases cover Engli
 
 These skills read public Airbnb and Booking.com pages through a browser, at personal scale. Airbnb's `robots.txt` disallows its search path, and the skills ask you before overriding it. They never book, message a host or submit a form.
 
+## Contributing
+
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; security problems go through [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT

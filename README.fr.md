@@ -48,6 +48,10 @@ Les skills répondent dans la langue dans laquelle vous écrivez. Leurs phrases 
 
 Ces skills lisent des pages publiques d'Airbnb et de Booking.com via un navigateur, à une échelle personnelle. Le `robots.txt` d'Airbnb interdit son chemin de recherche, et les skills vous demandent avant de passer outre. Ils ne réservent jamais, n'écrivent à aucun hôte et ne soumettent aucun formulaire.
 
+## Contribuer
+
+Les issues et les pull requests sont bienvenues. Lisez d'abord [CONTRIBUTING.md](CONTRIBUTING.md) (en anglais) ; les problèmes de sécurité passent par [SECURITY.md](SECURITY.md).
+
 ## Licence
 
 MIT
