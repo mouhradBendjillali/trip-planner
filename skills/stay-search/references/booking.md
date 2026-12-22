@@ -8,8 +8,19 @@ Checked Nov 2026. Booking has no usable MCP; drive www.booking.com with the Play
 https://www.booking.com/searchresults.fr.html?ss=<Area>%2C+<City>
   &checkin=YYYY-MM-DD&checkout=YYYY-MM-DD
   &group_adults=2&no_rooms=1&group_children=0
-  &selected_currency=EUR
+  &selected_currency=<CURRENCY>
   &nflt=<filters>
+```
+
+- `<Area>` and `<City>` are the neighbourhood and the city to search.
+- `YYYY-MM-DD` is the check-in date after `checkin` and the check-out date after `checkout`.
+- `<CURRENCY>` is the three-letter code of the currency the user pays in (`EUR`, `USD`, `JPY`…). Ask the user when you can't tell.
+- `<filters>` is built from the table below.
+
+Example, for a user who pays in euros and wants a hotel rated 8+ in Ari, Bangkok:
+
+```
+https://www.booking.com/searchresults.fr.html?ss=Ari%2C+Bangkok&checkin=2027-02-01&checkout=2027-02-08&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR&nflt=review_score%3D80%3Bht_id%3D204
 ```
 
 `nflt` filters, joined with `%3B` (`;`), each written `key%3Dvalue`:
@@ -30,10 +41,10 @@ Example — hotels rated 8+: `nflt=review_score%3D80%3Bht_id%3D204`. Confirm a f
 ## Property page
 
 ```
-https://www.booking.com/hotel/<cc>/<slug>.fr.html?checkin=…&checkout=…&group_adults=2&no_rooms=1&selected_currency=EUR
+https://www.booking.com/hotel/<cc>/<slug>.fr.html?checkin=…&checkout=…&group_adults=2&no_rooms=1&selected_currency=<CURRENCY>
 ```
 
-Booking may redirect to `.en-gb.html`; prices stay in EUR. Wait ~5 s, then read the room table:
+Take `<cc>` and `<slug>` from the property link collected in the search, and keep the same dates and `<CURRENCY>`. Booking may redirect to `.en-gb.html`; prices stay in `<CURRENCY>`. Wait ~5 s, then read the room table:
 
 ```js
 [...document.querySelectorAll('#hprt-table tbody tr')].map(r => r.innerText.replace(/\s+/g, ' ').slice(0, 260))

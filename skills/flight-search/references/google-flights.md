@@ -5,11 +5,19 @@ Checked Nov 2026.
 ## Search URL
 
 ```
-https://www.google.com/travel/flights?q=Flights%20to%20<TO>%20from%20<FROM>%20on%20YYYY-MM-DD%20one%20way%202%20adults%20<Airline>&curr=EUR&hl=en&gl=ES
+https://www.google.com/travel/flights?q=Flights%20to%20<TO>%20from%20<FROM>%20on%20YYYY-MM-DD%20one%20way%202%20adults%20<Airline>&curr=<CURRENCY>&hl=en&gl=<MARKET>
 ```
 
-- `<FROM>` / `<TO>`: IATA codes (CDG, HND, JFK…). Add the airline name (`Air%20France`, `Japan%20Airlines`) to filter, or drop it.
+- `<FROM>` / `<TO>`: IATA codes (CDG, HND, JFK…). Add the airline name (`Air%20France`, `Japan%20Airlines`) as `<Airline>` to filter, or drop it.
+- `YYYY-MM-DD` is the departure date.
+- `<CURRENCY>` is the three-letter code of the currency the user pays in (`EUR`, `USD`, `JPY`…), and `<MARKET>` is the two-letter code of the country they book from, usually where they live (`ES`, `US`, `JP`…). Ask the user when you can't tell.
 - `hl=en` keeps the parsing stable; `curr` sets the currency; `gl` sets the market (prices can differ by market).
+
+Example, for a user in Spain who pays in euros and flies from Paris to Tokyo with any airline:
+
+```
+https://www.google.com/travel/flights?q=Flights%20to%20HND%20from%20CDG%20on%202027-03-09%20one%20way%202%20adults&curr=EUR&hl=en&gl=ES
+```
 
 ## Consent page
 
@@ -22,13 +30,13 @@ Each result is an `li`. One `browser_evaluate` is enough:
 ```js
 () => [...document.querySelectorAll('li')]
   .map(l => l.innerText.replace(/\s+/g, ' '))
-  .filter(t => /€/.test(t))
+  .filter(t => /\d{1,2}:\d{2}/.test(t)) // departure time, works in any currency
   .slice(0, 8)
   .map(t => t.slice(0, 160))
   .join('\n')
 ```
 
-A row reads like `9:50 AM – 6:50 AM+1 Air France 13 hr CDG–HND Nonstop … €1,275`. The price is for all travellers in the query.
+With `curr=EUR`, for example, a row reads like `9:50 AM – 6:50 AM+1 Air France 13 hr CDG–HND Nonstop … €1,275`. The price is for all travellers in the query.
 
 ## Price insights
 
