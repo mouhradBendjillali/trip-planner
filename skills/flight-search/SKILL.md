@@ -21,6 +21,7 @@ Reply in the user's language. Never book, pay or hold a fare on the user's behal
 | **Times** | night flights OK? earliest departure, latest arrival |
 | Cabin and comfort | economy; extra-legroom seats on long legs? |
 | Bags | 1 checked bag per person |
+| Pet | none; if one travels: species, weight with carrier, carrier size, cabin or hold |
 | Airlines | preferred / avoided airlines or alliance (oneworld, Star Alliance, SkyTeam); loyalty programmes to credit |
 | Budget | total for flights, or a ceiling per leg |
 | **Work** | remote work time zone and hours, days off available — to flag flights that eat a workday |
@@ -47,6 +48,8 @@ Use both sources; their prices differ. Before settling a leg, scan ±3–5 days 
 - **The airline's site** — the price that counts. Airline and meta-search sites often block automated browsing; don't try to work around it. Give the user the **number to beat** (the sum of the one-ways found) and the manual steps to compare multi-city vs one-ways there.
 
 When the user filters on full-service airlines, still show the cheapest nonstop low-cost option once, **with bags added**, as an explicit trade-off (same route and hour, e.g. 387 € vs 716 € for two).
+
+When a pet travels, the airline's pet policy is a filter, not a detail: apply the flight checks of `pet-travel` (Step 4) and report the pet fee and the booking step for each option.
 
 For each leg report: flights (numbers, local times, work-time-zone times if relevant), duration, layovers, price for all travellers, bags included, fare class if known, and where to book.
 

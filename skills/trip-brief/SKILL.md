@@ -23,7 +23,8 @@ Ask in one message, grouped, with defaults the user can accept. Skip anything th
 | **Accommodation** | Type: whole apartment, hotel, guesthouse/ryokan, mix by stage. Must-haves (kitchen, washer, desk, private bath, breakfast…) | by length: ≥ 3 weeks → apartment, shorter → hotel or apartment |
 | **Flights** | Direct only or layovers OK (max hours, long layover to visit a city), night flights OK, cabin, checked bags, airlines or alliances to prefer/avoid, loyalty programmes | economy, 1 checked bag, layovers ≤ 4 h |
 | **Work** | Remote work during the trip? Which time zone and hours, which days off are available | no |
-| **Constraints** | Per traveller: nationality (visas, length-of-stay rules) and the maximum trip length their travel insurance covers (often 90 days, counted from leaving home; card insurance may also require the trip to start and end in the country of residence). For everyone: religious or cultural periods (Ramadan, Golden Week, cherry blossom, monsoon), mobility, pets | — |
+| **Constraints** | Per traveller: nationality (visas, length-of-stay rules) and the maximum trip length their travel insurance covers (often 90 days, counted from leaving home; card insurance may also require the trip to start and end in the country of residence). For everyone: religious or cultural periods (Ramadan, Golden Week, cherry blossom, monsoon), mobility | — |
+| **Animals** | Is a pet travelling (species, weight, carrier size, cabin or hold, assistance animal)? And the other way round: must the stays be free of animals (allergy, fear), including the host's own? | no pet; animals at the stay are fine |
 | **Money** | Cards and programmes (fees abroad, travel insurance tied to the card, points), and cash flow: book everything now, or lock prices now and pay later | ask |
 | **Output** | Where to keep the plan: a Notion page, a Markdown file, or just the conversation | ask once |
 
@@ -33,6 +34,7 @@ Before searching, propose the order and length of each stage and say why:
 
 - **Direction matters.** Check both directions for multi-city trips: flying into the far end and back from the near one (or the reverse) often changes the long-haul price a lot. Ask `flight-search` for the two long-haul options before fixing the order.
 - **Stay-length rules** (from `stay-search`): 28+ nights for monthly discounts, 30+ nights for condos in Thailand, minpaku numbers in Japan, 90-day visa-free limits (Schengen, UK, Japan, Thailand rules differ — check the user's nationality once).
+- **An animal travels?** Run `pet-travel` before fixing any date: entry rules and waiting periods (often months) decide whether and when the trip is possible.
 - **Seasons and events** at each stage (prices, closures, crowds, fasting hours).
 - **Work time zones.** If the user works remotely, convert their working hours into each stage's local time and flag travel days that collide with work. Present options as scenarios (e.g. "manager OK with a shifted day" vs "travel only outside work hours") when a decision belongs to someone else.
 
@@ -40,8 +42,9 @@ Give a table: stage, dates, nights, why this order. Let the user adjust before S
 
 ## Step 3 — Accommodation and flights
 
-- Run `stay-search` for each stage with the agreed dates, type and budget. For Japan stays of a month or more in one city, `stay-search` also runs `monthly-mansion`.
+- Run `stay-search` for each stage with the agreed dates, type, budget and the animal answers. For Japan stays of a month or more in one city, `stay-search` also runs `monthly-mansion`.
 - Run `flight-search` for every leg (home → first stage, between stages, last stage → home) with the flight preferences from Step 1.
+- If an animal travels, `pet-travel` gives the preparation timeline and the pet filters that both searches apply.
 - They can run in either order; if the user has two agent sessions, one can do flights and the other stays, sharing one trip page as the source of truth.
 
 Always collect, for every option: **total price**, **what is paid at booking**, **what is charged later and when**, **what is paid on site**, and the **free-cancellation deadline**.

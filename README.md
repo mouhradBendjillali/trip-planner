@@ -10,6 +10,7 @@ Agent skills to **plan a trip end to end**, packaged as a plugin for [Claude Cod
 | [`stay-search`](skills/stay-search/) | Accommodation on Airbnb and Booking.com. Asks the type of stay first (apartment, hotel, guesthouse/ryokan), knows local stay-length rules, benchmarks hotels, and reports cancellation and payment terms (pay now, later, on site). |
 | [`flight-search`](skills/flight-search/) | Flights from your home city: routing suggestions (trip direction, multi-city vs one-ways), layover and night-flight preferences, work-time-zone check, Kiwi + Google Flights, when to book, and a price tracker with drop alerts. |
 | [`monthly-mansion`](skills/monthly-mansion/) | Furnished monthly rentals in Japan (マンスリーマンション): reads the providers' Japanese price sheets and turns each quote into one total. |
+| [`pet-travel`](skills/pet-travel/) | Travelling with an animal: entry rules from official sources, a dated preparation timeline, airline pet policies, pet-friendly stays and the total cost. |
 
 ## Install
 

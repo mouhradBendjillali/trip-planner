@@ -19,6 +19,7 @@ Reply in the user's language.
 | Budget | ask — as a **monthly** or **total** figure, with currency |
 | Must-haves | apartment: kitchen, washer, wifi, AC / heating; hotel: rating floor (8+ or 9+), breakfast or not, room type (twin/double), private bath or onsen if wanted |
 | Nice-to-haves | dedicated workspace, gym/pool, balcony, elevator, view, late checkout |
+| Animals | travelling with a pet (species, size)? Or must the place be free of animals, the host's included (allergy)? Default: no pet, animals are fine |
 | Cash flow | pay now, or lock now and pay later / on site — shapes which offers to favour |
 | Neighbourhoods | propose 3–4 from `references/neighborhoods.md` (or research them) and let the user cut |
 | Platforms | Airbnb + Booking.com; ask once about loyalty status (Booking Genius level) or card/hotel programmes worth checking |
@@ -56,6 +57,7 @@ https://www.airbnb.com/s/<Area>--<City>--<Country>/homes?checkin=YYYY-MM-DD&chec
   &adults=2&room_types[]=Entire%20home%2Fapt
   &amenities[]=8&amenities[]=33&amenities[]=47      # kitchen, washer, dedicated workspace (7 = pool)
   &currency=EUR&locale=fr&price_min=<n>&price_max=<n>
+  &pets=1                                           # only when a pet travels: keeps listings that allow pets
 ```
 
 - For 28+ night searches, `price_min`/`price_max` and the card price are **per month** ("… € par mois"); for shorter stays the card shows the **total**.
@@ -70,6 +72,7 @@ Drop listings with < 10 reviews or rating < 4.6, unless the user is fine with ne
 
 - **Price, normalised.** Compute the **total for the stay** (nightly × nights + cleaning + service fee + taxes) and the **monthly equivalent** (total ÷ nights × 30). Never compare a nightly rate with a total. If details and search disagree, trust details and say so.
 - **Must-haves** present in amenities — washer inside the unit vs "laundry in building" matters.
+- **Animals** — a pet travelling, or a place that must be free of animals: apply the stay checks of `pet-travel` (Step 5).
 - **Workspace / wifi speed** if the user works remotely (look for a speed test in the description or photos).
 - **Location for daily life:** walking distance to a metro/train station, a supermarket, a market or food street. Use the description, the map area, and reviews.
 - **Reviews:** read the recent ones for noise, construction, AC, hot water, building rules, host responsiveness, and stays of 2+ weeks specifically.
