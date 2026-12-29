@@ -31,6 +31,7 @@ https://www.booking.com/searchresults.fr.html?ss=Ari%2C+Bangkok&checkin=2027-02-
 | `ht_id%3D201` | apartments |
 | `ht_id%3D204` | hotels |
 | `class%3D4` / `class%3D5` | 4 / 5 stars |
+| `hotelfacility%3D4` | pets allowed (checked Dec 2026); not for an assistance dog |
 
 Example — hotels rated 8+: `nflt=review_score%3D80%3Bht_id%3D204`. Confirm a filter took effect by checking the "N établissements trouvés" header changed; if not, the code may have moved — open the filter panel once and read the URL after ticking it.
 
@@ -53,6 +54,8 @@ Take `<cc>` and `<slug>` from the property link collected in the search, and kee
 Room-type rows come first ("Standard Twin Room with Private Hot Spring …"), followed by one row per rate: total price, board ("Very good breakfast included"), cancellation ("Free cancellation before 9 February 2027"), payment ("No prepayment needed"). Report the cheapest **refundable** rate and the cheapest overall, per room type the user cares about. Each rate row also says **when it is paid**: "Aucun prépaiement requis - Payez sur place" (nothing before the stay; Booking keeps the card as a guarantee and the property may pre-authorise it), "Payez en ligne" (charged at booking), or "Partiellement remboursable". Report it with the price — users often want to lock a rate now and pay later.
 
 For apartments, check the facilities list for kitchen, washing machine and desk — Booking's "apartment" can be a studio with a kitchenette.
+
+**Pets:** the filter only says that pets are accepted in some form. Read the "Pets" line of the house rules ("allowed on request. Charges may be applicable") and the property's important information, where the amount often is ("EUR 30 per pet, per day"). Multiply it by pets and nights and add it to the total; if no amount is given, say so and list it as a question for the property.
 
 ## Pitfalls
 

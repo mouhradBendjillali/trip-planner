@@ -34,7 +34,7 @@ Before searching, propose the order and length of each stage and say why:
 
 - **Direction matters.** Check both directions for multi-city trips: flying into the far end and back from the near one (or the reverse) often changes the long-haul price a lot. Ask `flight-search` for the two long-haul options before fixing the order.
 - **Stay-length rules** (from `stay-search`): 28+ nights for monthly discounts, 30+ nights for condos in Thailand, minpaku numbers in Japan, 90-day visa-free limits (Schengen, UK, Japan, Thailand rules differ — check the user's nationality once).
-- **An animal travels?** Run `pet-travel` before fixing any date: entry rules and waiting periods (often months) decide whether and when the trip is possible.
+- **An animal travels?** Run `pet-travel` Steps 1 to 3 only (brief, entry rules, timeline) before fixing any date: entry rules and waiting periods (often months) decide whether and when the trip is possible. Its flight and stay checks wait for Step 3 below, once the itinerary is agreed.
 - **Seasons and events** at each stage (prices, closures, crowds, fasting hours).
 - **Work time zones.** If the user works remotely, convert their working hours into each stage's local time and flag travel days that collide with work. Present options as scenarios (e.g. "manager OK with a shifted day" vs "travel only outside work hours") when a decision belongs to someone else.
 

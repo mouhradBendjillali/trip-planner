@@ -46,7 +46,7 @@ Two ways to search; use the MCP if it works, otherwise Playwright. Check the MCP
 
 ### A. Airbnb MCP
 
-Tools `airbnb_search` and `airbnb_listing_details` from the `@openbnb/mcp-server-airbnb` server (in Claude Code: `mcp__airbnb__airbnb_search`, `mcp__airbnb__airbnb_listing_details`). Always `propertyType: "entire_home"`, `location: "Ari, Bangkok, Thailand"`. Use `maxPrice` only once you know whether it is per night or total (compare one listing's search price with its details price). Page with `cursor`.
+Tools `airbnb_search` and `airbnb_listing_details` from the `@openbnb/mcp-server-airbnb` server (in Claude Code: `mcp__airbnb__airbnb_search`, `mcp__airbnb__airbnb_listing_details`). Always `propertyType: "entire_home"`, `location: "Ari, Bangkok, Thailand"`. Use `maxPrice` only once you know whether it is per night or total (compare one listing's search price with its details price). Page with `cursor`. When a pet travels, pass `pets: <number>` (in v0.5.0); if the installed version has no such parameter, search with B instead. For an assistance dog, leave it out (see `pet-travel`, Step 5).
 
 ### B. Playwright on airbnb.com
 
@@ -57,7 +57,7 @@ https://www.airbnb.com/s/<Area>--<City>--<Country>/homes?checkin=YYYY-MM-DD&chec
   &adults=2&room_types[]=Entire%20home%2Fapt
   &amenities[]=8&amenities[]=33&amenities[]=47      # kitchen, washer, dedicated workspace (7 = pool)
   &currency=EUR&locale=fr&price_min=<n>&price_max=<n>
-  &pets=1                                           # only when a pet travels: keeps listings that allow pets
+  &pets=1                                           # only when a pet travels (not an assistance dog): keeps listings that allow pets
 ```
 
 - For 28+ night searches, `price_min`/`price_max` and the card price are **per month** ("… € par mois"); for shorter stays the card shows the **total**.
@@ -85,6 +85,8 @@ For a hotel, guesthouse or ryokan stay, this is the main search: same brief, rat
 
 1. **Apartments on Booking** — some aparthotels and serviced apartments are only there, and short stays (≤ 2 weeks, common in Japan) can be cheaper than Airbnb once Airbnb's fees are in.
 2. **Hotel benchmark** — the user often asks "is a hotel worth it at this price?". Price 3–5 well-rated hotels for the same dates so the answer is a number, not an opinion.
+
+**Animals.** Hotels, guesthouses and ryokans skip Step 3, so apply the stay checks of `pet-travel` (Step 5) here, before ranking. With a pet (an assistance dog has its own rule there), use the "Pets allowed" filter, read the "Pets" line of the property's house rules, and add the fee (often per pet and per night) to the total. If the place must be free of animals, drop properties that allow pets. An option whose pet rule you could not read does not go in the top 3 without saying so.
 
 How to search, filter and read prices is in `references/booking.md`. Keep the same bar as Airbnb (rating 8.5+/10 for apartments; let the user choose 8+ or 9+ for hotels) and the same normalisation: total for the stay, then /month. For hotels, note what the price lacks (kitchen, washer, desk, m²) and what it adds (breakfast, daily cleaning, flexible cancellation). If the user has a card or loyalty programme with partner hotels (e.g. Amex Fine Hotels + Resorts), list the partner hotels in the city and their current offer, but price them on Booking as a reference — the programme's own booking site needs the user's login.
 
