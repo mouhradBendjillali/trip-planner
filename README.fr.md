@@ -10,6 +10,7 @@ Des skills d'agent pour **planifier un voyage de bout en bout**, regroupés en p
 | [`stay-search`](skills/stay-search/) | Logements sur Airbnb et Booking.com. Demande d'abord le type de logement (appartement, hôtel, maison d'hôtes ou ryokan), connaît les règles locales de durée de séjour, compare avec les hôtels, et indique l'annulation et le paiement (maintenant, plus tard ou sur place). |
 | [`flight-search`](skills/flight-search/) | Vols depuis votre ville : suggestions d'itinéraire (sens du parcours, billet multi-destinations ou allers simples), escales et vols de nuit selon vos préférences, vérification du fuseau horaire de travail, Kiwi et Google Flights, conseil sur le moment de réserver, et suivi des prix avec alerte en cas de baisse. |
 | [`monthly-mansion`](skills/monthly-mansion/) | Locations meublées au mois au Japon (マンスリーマンション) : lit les grilles tarifaires en japonais et ramène chaque devis à un prix total. |
+| [`pet-travel`](skills/pet-travel/) | Voyager avec un animal : règles d'entrée lues sur les sources officielles, calendrier de préparation daté, politiques des compagnies, logements qui acceptent les animaux et coût total. |
 
 ## Installation
 

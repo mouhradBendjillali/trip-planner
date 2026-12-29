@@ -7,9 +7,9 @@
     {
       "name": "trip-planner",
       "source": "./",
-      "description": "Plan a trip end to end: an intake (home city, dates, budget, work hours, stay and flight preferences), accommodation search on Airbnb and Booking.com, flight search with routing suggestions and price tracking, and one trip page with budget and payment calendar.",
-      "version": "2.0.0"
+      "description": "Plan a trip end to end: an intake (home city, dates, budget, work hours, stay and flight preferences), accommodation search on Airbnb and Booking.com, flight search with routing suggestions and price tracking, travel with a pet (entry rules, preparation timeline), and one trip page with budget and payment calendar.",
+      "version": "2.1.0"
     }
   ],
-  "description": "Trip planning skills: intake, accommodation, flights, Japan monthly rentals."
+  "description": "Trip planning skills: intake, accommodation, flights, Japan monthly rentals, travel with a pet."
 }

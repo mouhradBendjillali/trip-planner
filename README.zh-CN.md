@@ -10,6 +10,7 @@
 | [`stay-search`](skills/stay-search/) | 在 Airbnb 和 Booking.com 上找住宿。先确认住宿类型（整套公寓、酒店、民宿或日式旅馆），了解各地对住宿天数的规定，与酒店进行比较，并说明取消政策和付款方式（现在付、稍后付或到店付）。 |
 | [`flight-search`](skills/flight-search/) | 从你所在城市出发的航班：路线建议（多城市行程的方向、联程票还是单程组合）、按偏好筛选中转和红眼航班、核对工作时区、在 Kiwi 和 Google Flights 上搜索、建议何时预订，并提供降价提醒的价格追踪。 |
 | [`monthly-mansion`](skills/monthly-mansion/) | 日本的月租公寓（マンスリーマンション）：读懂日文价目表，把每份报价换算成住宿总价。 |
+| [`pet-travel`](skills/pet-travel/) | 带宠物旅行：依据官方来源的入境要求、带日期的准备时间表、航空公司宠物规定、可带宠物的住宿和总费用。 |
 
 ## 安装
 
